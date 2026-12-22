@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift Shop</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #111318;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+h1 { text-align: center; }
+.subtitle {
+  text-align: center;
+  color: #aaa;
+}
+.balance {
+  background: #222633;
+  padding: 18px;
+  border-radius: 15px;
+  margin: 25px 0;
+  text-align: center;
+}
+.products {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.product {
+  background: #222633;
+  padding: 15px;
+  border-radius: 15px;
+  text-align: center;
+}
+.gift { font-size: 48px; }
+.price {
+  color: #ffd45c;
+  font-weight: bold;
+}
+button {
+  background: #2997ef;
+  color: white;
+  border: 0;
+  padding: 12px;
+  border-radius: 10px;
+  width: 100%;
+  font-size: 15px;
+}
+</style>
+</head>
+<body>
+
+<h1>🎁 Gift Shop</h1>
+<p class="subtitle">Telegram Gift do‘koniga xush kelibsiz!</p>
+
+<div class="balance">
+  ⭐ Stars Gift Shop
+  <p>Sevimli giftingizni tanlang</p>
+</div>
+
+<div class="products">
+
+<div class="product">
+  <div class="gift">🌹</div>
+  <h3>Rose</h3>
+  <p class="price">25 ⭐</p>
+  <button onclick="chooseGift('Rose')">Tanlash</button>
+</div>
+
+<div class="product">
+  <div class="gift">🎁</div>
+  <h3>Gift Box</h3>
+  <p class="price">50 ⭐</p>
+  <button onclick="chooseGift('Gift Box')">Tanlash</button>
+</div>
+
+<div class="product">
+  <div class="gift">💝</div>
+  <h3>Heart</h3>
+  <p class="price">75 ⭐</p>
+  <button onclick="chooseGift('Heart')">Tanlash</button>
+</div>
+
+<div class="product">
+  <div class="gift">🏆</div>
+  <h3>Trophy</h3>
+  <p class="price">100 ⭐</p>
+  <button onclick="chooseGift('Trophy')">Tanlash</button>
+</div>
+
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+function chooseGift(name) {
+  tg.showAlert(name + " tanlandi! Buyurtma tizimi hali ulanmagan.");
+}
+</script>
+
+</body>
+</html>
